@@ -1,0 +1,286 @@
+/* Existing resets and body from before */
+
+/* Header */
+header {
+  background-color: #39678d;
+  padding: 10px;
+  border-bottom: 1px solid #ddd;
+  text-align: left;
+}
+
+header h1 {
+  font-size: 2rem;
+  color: #000;
+  display: inline-block;
+}
+
+nav {
+  display: inline-block;
+  margin-left: 20px;
+}
+
+.home-link {
+  background-color: #f00;
+  color: #fff;
+  padding: 5px 10px;
+  border-radius: 4px;
+  text-decoration: none;
+}
+
+/* Container: Two-column layout */
+.container {
+  display: flex;
+  max-width: 1200px;
+  margin: 20px auto;
+}
+
+.main-content {
+  flex: 3;
+  padding-right: 20px;
+}
+
+.sidebar {
+  flex: 1;
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.sidebar h3 {
+  font-size: 1.2rem;
+  margin-bottom: 10px;
+}
+
+.category {
+  display: block;
+  padding: 10px;
+  margin-bottom: 10px;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 4px;
+  background-size: cover;  /* For category images */
+  font-weight: bold;
+}
+
+.category.technology {
+  background-color: #333;  /* Dark gray */
+  background-image: url('/images/tech-bg.jpg');  /* Add your image in public/images */
+}
+
+.category.programming {
+  background-color: #39678d;  /* Blue */
+  background-image: url('/images/prog-bg.jpg');
+}
+
+.category.writing {
+  background-color: #333;  /* Dark */
+  background-image: url('/images/writing-bg.jpg');
+}
+
+.category.other {
+  background-color: #555;  /* Gray */
+  background-image: url('/images/other-bg.jpg');
+}
+
+.category.active {
+  opacity: 0.8;
+}
+
+/* Post styling */
+.post {
+  background-color: #fff;
+  padding: 20px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.post-date {
+  font-size: 0.9rem;
+  color: #888;
+  margin-bottom: 5px;
+}
+
+.post h2 {
+  color: #fff;
+  background-color: #666;  /* Gray like in image */
+  padding: 10px;
+  margin: -20px -20px 10px -20px;  /* Extend to edges */
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+}
+
+.tags .tag {
+  background-color: #39678d;
+  color: #fff;
+  padding: 5px 10px;
+  margin-right: 5px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+}
+
+.author {
+  font-style: italic;
+  color: #888;
+  margin-top: 10px;
+}
+
+/* Slideshow */
+.slideshow {
+  position: relative;
+  max-height: 300px;
+  overflow: hidden;
+  margin-bottom: 10px;
+  background-color: #666;  /* Gray bg like in image */
+}
+
+.slide {
+  display: none;
+  width: 100%;
+  height: auto;
+}
+
+.slide.active {
+  display: block;
+}
+
+.prev, .next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: rgba(0,0,0,0.5);
+  color: #fff;
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+}
+
+.prev {
+  left: 10px;
+}
+
+.next {
+  right: 10px;
+}
+
+/* Create button (plus in bottom-right) */
+.create-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #007bff;
+  color: #fff;
+  font-size: 2rem;
+  width: 50px;
+  height: 50px;
+  line-height: 50px;
+  text-align: center;
+  border-radius: 50%;
+  text-decoration: none;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+}
+
+.create-btn:hover {
+  background-color: #0056b3;
+}
+
+/* Responsive */
+@media (max-width: 800px) {
+  .container {
+    flex-direction: column;
+  }
+  .main-content {
+    padding-right: 0;
+  }
+}
+/* Existing CSS remains unchanged up to this point */
+
+/* Compose Page Specific Styles */
+.compose-section {
+  background-color: #fff;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+  max-width: 600px;
+  margin: 20px auto;
+}
+
+.compose-section h2 {
+  font-size: 2rem;
+  color: #222;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.compose-form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: 500px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.form-group label {
+  font-weight: bold;
+  color: #333;
+}
+
+.form-group input[type="text"],
+.form-group textarea,
+.form-group select {
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 1rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.form-group input[type="file"] {
+  padding: 5px 0;
+}
+
+.publish-btn {
+  background-color: #f00; /* Red to match home link */
+  color: #fff;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  cursor: pointer;
+  width: fit-content;
+  align-self: flex-end;
+  transition: background-color 0.3s;
+}
+
+.publish-btn:hover {
+  background-color: #cc0000; /* Darker red on hover */
+}
+
+/* Responsive Adjustments */
+@media (max-width: 600px) {
+  .compose-section {
+    margin: 10px;
+    padding: 15px;
+  }
+
+  .compose-section h2 {
+    font-size: 1.5rem;
+  }
+
+  .publish-btn {
+    width: 100%;
+    align-self: stretch;
+  }
+}

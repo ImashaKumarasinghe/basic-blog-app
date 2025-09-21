@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Blog</title>
+  <link rel="stylesheet" href="/styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header>
+    <h1>MY BLOG</h1>
+    <nav>
+      <a href="/" class="home-link">Home</a>
+    </nav>
+  </header>
+  <div class="container">
+    <div class="main-content">
+      <% posts.forEach(post => { %>
+        <div class="post">
+          <% if (post.images && post.images.length > 0) { %>
+            <div class="slideshow">
+              <% post.images.forEach((img, index) => { %>
+                <img src="<%= img %>" alt="Post image <%= index + 1 %>" class="slide <%= index === 0 ? 'active' : '' %>">
+              <% }); %>
+              <button class="prev">&#10094;</button>
+              <button class="next">&#10095;</button>
+            </div>
+          <% } %>
+          <div class="post-date"><%= post.date.toLocaleDateString('en-US', { month: 'numeric', day: 'numeric', year: 'numeric' }) %></div>
+          <h2><%= post.title %></h2>
+          <p><%= post.content %></p>
+          <div class="tags">
+            <% post.tags.forEach(tag => { %>
+              <span class="tag"><%= tag %></span>
+            <% }); %>
+          </div>
+          <div class="author">By <%= post.author %></div>
+        </div>
+      <% }); %>
+    </div>
+    <aside class="sidebar">
+      <h3>Categories</h3>
+      <% categories.forEach(cat => { %>
+        <a href="/?category=<%= cat %>" class="category <%= cat.toLowerCase() %> <%= selectedCategory === cat ? 'active' : '' %>">
+          <%= cat %>
+        </a>
+      <% }); %>
+    </aside>
+  </div>
+  <a href="/compose" class="create-btn">+</a>  <!-- Plus button -->
+
+  <script>
+    // Simple slideshow JS (manual navigation)
+    document.querySelectorAll('.slideshow').forEach(slideshow => {
+      let currentSlide = 0;
+      const slides = slideshow.querySelectorAll('.slide');
+      const prev = slideshow.querySelector('.prev');
+      const next = slideshow.querySelector('.next');
+
+      function showSlide(n) {
+        slides.forEach(s => s.classList.remove('active'));
+        currentSlide = (n + slides.length) % slides.length;
+        slides[currentSlide].classList.add('active');
+      }
+
+      prev.addEventListener('click', () => showSlide(currentSlide - 1));
+      next.addEventListener('click', () => showSlide(currentSlide + 1));
+    });
+  </script>
+</body>
+</html>
